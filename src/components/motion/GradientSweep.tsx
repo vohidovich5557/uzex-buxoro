@@ -23,7 +23,7 @@ export function GradientSweep({ className }: { className?: string }) {
   return (
     <div ref={ref} aria-hidden className={className}>
       <motion.div
-        className={`cta-sweep absolute inset-y-0 left-0 ${native ? 'native' : ''}`}
+        className={`cta-sweep gpu-layer absolute inset-y-0 left-0 ${native ? 'native' : ''}`}
         style={!native && !reduce ? { x } : undefined}
       />
     </div>

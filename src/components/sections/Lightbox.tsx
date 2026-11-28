@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
-import { useLenis } from 'lenis/react';
+import { useLenis } from '@/components/providers/SmoothScroll';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';

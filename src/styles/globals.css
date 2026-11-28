@@ -877,3 +877,17 @@ html.js:not(.no-curtain) .rv-now,
 html.js:not(.no-curtain) .split-now .split-w > span {
   animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 60ms + 1s);
 }
+
+/* ───────────────────────── Mobile performance ─────────────────────────
+   Scroll-linked layers (parallax, pattern drift, progress bars) are promoted to their own
+   GPU layer, so every scroll frame is a cheap transform instead of a repaint. */
+.gpu-layer {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+/* Below-the-fold photo cards and service cards are isolated paint regions */
+.photo-card,
+.service-card {
+  contain: paint;
+  isolation: isolate;
+}

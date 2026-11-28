@@ -1,10 +1,15 @@
 'use client';
 
-import { ReactLenis, useLenis } from 'lenis/react';
+import Lenis from 'lenis';
 import { useReducedMotion } from 'motion/react';
-import { useEffect } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 export const LEAD_PRESET_EVENT = 'uzex:lead-preset';
+
+const LenisContext = createContext<Lenis | null>(null);
+
+/** The Lenis instance on mouse/trackpad devices; null on touch devices and with reduced motion. */
+export const useLenis = () => useContext(LenisContext);
 
 /** Same-page anchor links (#request, #services, ?service=plate#request) scroll with Lenis, offset −80. */
 function useAnchorScroll(scrollTo: ((el: HTMLElement) => void) | null) {
@@ -22,7 +27,7 @@ function useAnchorScroll(scrollTo: ((el: HTMLElement) => void) | null) {
       history.replaceState(history.state, '', url.pathname + url.search + url.hash);
       const service = url.searchParams.get('service');
       if (service) window.dispatchEvent(new CustomEvent(LEAD_PRESET_EVENT, { detail: service }));
-      // Next frame: lets an open mobile menu close and restart Lenis first.
+      // Next frame: lets an open mobile menu close (and restart Lenis) first.
       requestAnimationFrame(() => {
         if (scrollTo) scrollTo(el);
         else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -34,32 +39,40 @@ function useAnchorScroll(scrollTo: ((el: HTMLElement) => void) | null) {
   }, [scrollTo]);
 }
 
-function LenisAnchors() {
-  const lenis = useLenis();
-  useAnchorScroll(lenis ? (el) => lenis.scrollTo(el, { offset: -80 }) : null);
-  return null;
-}
-
-function NativeAnchors() {
-  useAnchorScroll(null);
-  return null;
-}
-
-/** Lenis inertia scrolling (desktop wheel). Touch keeps native momentum. Off with reduced motion. */
+/**
+ * Lenis inertia scrolling for mouse wheels / trackpads only. Phones and tablets keep 100 %
+ * native scrolling (compositor-driven, iOS momentum) with zero JS on each scroll frame.
+ * Off with reduced motion. Children never remount when Lenis starts or stops.
+ */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
-  if (reduce) {
-    return (
-      <>
-        <NativeAnchors />
-        {children}
-      </>
-    );
-  }
-  return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.2, smoothWheel: true, syncTouch: false }}>
-      <LenisAnchors />
-      {children}
-    </ReactLenis>
-  );
+  const [lenis, setLenis] = useState<Lenis | null>(null);
+
+  useEffect(() => {
+    if (reduce) return;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let instance: Lenis | null = null;
+    const start = () => {
+      if (instance || !mq.matches) return;
+      instance = new Lenis({ lerp: 0.1, duration: 1.2, smoothWheel: true, autoRaf: true });
+      setLenis(instance);
+    };
+    const stop = () => {
+      instance?.destroy();
+      instance = null;
+      setLenis(null);
+    };
+    const onChange = () => (mq.matches ? start() : stop());
+    start();
+    mq.addEventListener('change', onChange);
+    return () => {
+      mq.removeEventListener('change', onChange);
+      stop();
+    };
+  }, [reduce]);
+
+  const scrollTo = useCallback((el: HTMLElement) => lenis?.scrollTo(el, { offset: -80 }), [lenis]);
+  useAnchorScroll(lenis ? scrollTo : null);
+
+  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }

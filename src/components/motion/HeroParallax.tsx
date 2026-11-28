@@ -40,13 +40,13 @@ export function HeroParallax({
       className={cn('relative overflow-hidden', className)}
     >
       <motion.div
-        className="absolute inset-0"
+        className="gpu-layer absolute inset-0"
         style={reduce ? undefined : { y: bgY, scale: bgScale }}
       >
         {background}
       </motion.div>
       <motion.div
-        className="relative z-10 h-full"
+        className="gpu-layer relative z-10 h-full"
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
       >
         {children}

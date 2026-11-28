@@ -78,7 +78,7 @@ export async function ContactBlock({
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Form card */}
-          <div className="frame-double bg-navy-800/90 relative rounded-[24px] p-6 shadow-[var(--shadow-dark)] backdrop-blur-sm sm:p-8 lg:col-span-7 lg:p-12">
+          <div className="frame-double bg-navy-800/95 relative rounded-[24px] p-6 shadow-[var(--shadow-dark)] sm:p-8 lg:col-span-7 lg:p-12">
             <p className="text-eyebrow text-teal-300">{tc('eyebrow')}</p>
             <BrandRule className="mt-4" />
             <SplitText
@@ -162,7 +162,7 @@ export async function ContactBlock({
                 href={mapLinks.google}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary !bg-navy-900/80 absolute bottom-4 left-4 z-10 !min-h-11 !px-5 !py-2.5 text-sm backdrop-blur-md"
+                className="btn btn-secondary !bg-navy-900/90 absolute bottom-4 left-4 z-10 !min-h-11 !px-5 !py-2.5 text-sm"
               >
                 <Icon name="MapPin" size={16} />
                 <span>{tc('map')}</span>

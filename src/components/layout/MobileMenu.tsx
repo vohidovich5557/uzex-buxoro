@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
-import { useLenis } from 'lenis/react';
+import { useLenis } from '@/components/providers/SmoothScroll';
 import { useLocale } from 'next-intl';
 import { useT } from '@/components/providers/Strings';
 import { useEffect, useRef, useState } from 'react';

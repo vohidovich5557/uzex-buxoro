@@ -48,8 +48,14 @@ for (const w of widths) {
       if (overflow > 0) {
         for (const el of document.querySelectorAll('body *')) {
           const b = el.getBoundingClientRect();
-          if (b.right > doc.clientWidth + 1 && b.width > 0 && getComputedStyle(el).position !== 'fixed') {
-            wide.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)} → ${Math.round(b.right)}`);
+          if (
+            b.right > doc.clientWidth + 1 &&
+            b.width > 0 &&
+            getComputedStyle(el).position !== 'fixed'
+          ) {
+            wide.push(
+              `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)} → ${Math.round(b.right)}`,
+            );
             if (wide.length > 4) break;
           }
         }
@@ -78,5 +84,9 @@ for (const w of widths) {
   await ctx.close();
 }
 await browser.close();
-console.log(problems ? `\n${problems} page/width combination(s) with problems` : '\n✔ all pages OK at all widths');
+console.log(
+  problems
+    ? `\n${problems} page/width combination(s) with problems`
+    : '\n✔ all pages OK at all widths',
+);
 process.exit(problems ? 1 : 0);

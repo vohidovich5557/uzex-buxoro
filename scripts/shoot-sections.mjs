@@ -10,7 +10,18 @@ const OUT = process.env.SHOTS_DIR || 'audit-shots';
 const width = Number(process.argv[2] || 1280);
 // Pass the path without a leading slash (Git Bash rewrites "/uz" into a Windows path)
 const path = '/' + (process.argv[3] || 'uz').replace(/^\/+/, '');
-const ids = ['stats', 'about', 'services', 'process', 'why', 'office', 'platforms-title', 'faq', 'cta-title', 'request'];
+const ids = [
+  'stats',
+  'about',
+  'services',
+  'process',
+  'why',
+  'office',
+  'platforms-title',
+  'faq',
+  'cta-title',
+  'request',
+];
 fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chrome' });

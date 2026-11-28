@@ -9,7 +9,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-0 top-0 h-[3px] origin-left bg-[linear-gradient(90deg,var(--color-green-500),var(--color-blue-600),var(--color-teal-500))]"
+      className="gpu-layer absolute inset-x-0 top-0 h-[3px] origin-left bg-[linear-gradient(90deg,var(--color-green-500),var(--color-blue-600),var(--color-teal-500))]"
       style={{ scaleX }}
     />
   );

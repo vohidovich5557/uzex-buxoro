@@ -128,7 +128,7 @@ export function VideoBackground({
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? labels.play : labels.pause}
           aria-pressed={paused}
-          className="tap border-ivory/30 bg-navy-900/50 text-ivory absolute right-4 bottom-4 z-20 grid h-11 w-11 place-items-center rounded-full border backdrop-blur-md transition-colors hover:border-teal-300 hover:text-teal-300 md:right-8 md:bottom-8"
+          className="tap border-ivory/30 bg-navy-900/75 text-ivory absolute right-4 bottom-4 z-20 grid h-11 w-11 place-items-center rounded-full border transition-colors hover:border-teal-300 hover:text-teal-300 md:right-8 md:bottom-8"
         >
           <SvgIcon icon={paused ? Play : Pause} size={18} />
         </button>

@@ -115,7 +115,7 @@ export function PinnedSteps({
             />
             <motion.span
               aria-hidden
-              className="absolute top-6 bottom-6 left-6 w-[2px] origin-top -translate-x-1/2 bg-[linear-gradient(180deg,var(--color-green-500),var(--color-blue-600),var(--color-teal-500))]"
+              className="gpu-layer absolute top-6 bottom-6 left-6 w-[2px] origin-top -translate-x-1/2 bg-[linear-gradient(180deg,var(--color-green-500),var(--color-blue-600),var(--color-teal-500))]"
               style={reduce ? undefined : { scaleY: progress }}
             />
             {steps.map((s, i) => {

@@ -3,7 +3,7 @@
 import { m as motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
 import { useLocale } from 'next-intl';
 import { useT } from '@/components/providers/Strings';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { hashHref, Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { Logo } from '@/components/ui/Logo';
@@ -29,12 +29,23 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
 
+  // Only touch React state when a value flips (scroll fires every frame on mobile).
+  const state = useRef({ scrolled: false, hidden: false });
   useMotionValueEvent(scrollY, 'change', (v) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(v > 40);
+    const nextScrolled = v > 40;
+    if (nextScrolled !== state.current.scrolled) {
+      state.current.scrolled = nextScrolled;
+      setScrolled(nextScrolled);
+    }
     if (open) return;
-    if (v > prev && v > 240) setHidden(true);
-    else if (v < prev - 2 || v < 240) setHidden(false);
+    let nextHidden = state.current.hidden;
+    if (v > prev && v > 240) nextHidden = true;
+    else if (v < prev - 2 || v < 240) nextHidden = false;
+    if (nextHidden !== state.current.hidden) {
+      state.current.hidden = nextHidden;
+      setHidden(nextHidden);
+    }
   });
 
   const ctaHref = pagesWithForm.includes(pathname)
@@ -45,7 +56,7 @@ export function Header() {
     <>
       <motion.header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300',
+          'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300',
           scrolled
             ? 'border-ivory/10 border-b bg-[rgba(11,21,48,.72)] backdrop-blur-[14px]'
             : 'border-b border-transparent bg-transparent',

@@ -16,7 +16,7 @@ export function PatternDrift() {
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <div className="bg-radial-navy absolute inset-0" />
         <motion.div
-          className="bg-stars absolute top-1/2 left-1/2 h-[180vmax] w-[180vmax] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]"
+          className="bg-stars gpu-layer absolute top-1/2 left-1/2 h-[145vmax] w-[145vmax] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]"
           style={reduce ? undefined : { rotate }}
         />
       </div>

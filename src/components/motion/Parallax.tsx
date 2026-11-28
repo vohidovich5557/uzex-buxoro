@@ -30,7 +30,10 @@ export function Parallax({
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: reduce ? 0.2 : 1.2, ease: ease.out }}
     >
-      <motion.div className="absolute inset-x-0 -inset-y-[12%]" style={reduce ? undefined : { y }}>
+      <motion.div
+        className="gpu-layer absolute inset-x-0 -inset-y-[12%]"
+        style={reduce ? undefined : { y }}
+      >
         {children}
       </motion.div>
     </motion.div>
