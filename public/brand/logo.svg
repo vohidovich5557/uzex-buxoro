@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 718">
+<defs><clipPath id="o"><rect x="8" y="9" width="488" height="701" rx="58"/></clipPath></defs>
+<g clip-path="url(#o)"><rect x="0" y="0" width="504" height="304" fill="#0E8C47"/><rect x="0" y="304" width="504" height="420" fill="#24408E"/></g>
+<rect x="28" y="28" width="448" height="662" rx="40" fill="#fff"/>
+<clipPath id="i"><rect x="33" y="34" width="438" height="652" rx="36"/></clipPath>
+<g clip-path="url(#i)">
+<rect x="0" y="0" width="504" height="264" fill="#0E8C47"/>
+<rect x="0" y="274" width="504" height="263" fill="#24408E"/>
+<rect x="0" y="548" width="504" height="200" fill="#1C8F94"/>
+</g>
+<text x="252" y="250" text-anchor="middle" font-family="MS" font-weight="700" font-size="212" fill="#fff" letter-spacing="-6">UZ</text>
+<text x="252" y="512" text-anchor="middle" font-family="MS" font-weight="700" font-size="212" fill="#fff" letter-spacing="-6">EX</text>
+<text x="252" y="648" text-anchor="middle" font-family="MS" font-weight="700" font-size="56" fill="#fff" letter-spacing="9">BUKHARA</text>
+</svg>

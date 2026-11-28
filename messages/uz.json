@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "siteName": "UZEX Buxoro",
+    "titleSuffix": "UZEX Buxoro | Birja va auksion xizmatlari",
+    "ogTagline": "Birja va auksion xizmatlari · Buxoro",
+    "home": {
+      "title": "UZEX Buxoro — Birja va auksion xizmatlari Buxoroda",
+      "description": "Tovaringizni UZEX birjasida sotamiz, birjadan tovar olib beramiz, auksion va avtoraqam boʻyicha yordam beramiz. 1000+ mijoz."
+    },
+    "services": {
+      "title": "Xizmatlar — UZEX Buxoro",
+      "description": "5 yoʻnalish: birjaga tovar qoʻyish, birjadan tovar olish, avtoraqam, auksion, davlat auksionlari."
+    },
+    "about": {
+      "title": "Biz haqimizda — UZEX Buxoro",
+      "description": "Buxorodagi birja xizmatlari boʻyicha xususiy firma va zamonaviy ofis."
+    },
+    "contact": {
+      "title": "Aloqa — UZEX Buxoro",
+      "description": "Ariza qoldiring yoki Buxorodagi ofisimizga keling."
+    },
+    "notFound": {
+      "title": "Sahifa topilmadi — UZEX Buxoro"
+    }
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "services": "Xizmatlar",
+    "about": "Biz haqimizda",
+    "office": "Ofis",
+    "faq": "Savollar",
+    "contact": "Aloqa",
+    "cta": "Ariza qoldirish"
+  },
+  "ui": {
+    "skipToContent": "Asosiy mazmunga oʻtish",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "mainNav": "Asosiy menyu",
+    "language": "Til",
+    "switchTo": "Русский",
+    "pauseVideo": "Videoni toʻxtatish",
+    "playVideo": "Videoni ijro etish",
+    "close": "Yopish",
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "openPhoto": "Rasmni kattalashtirish",
+    "photoOf": "{current} / {total}",
+    "home": "UZEX Buxoro — bosh sahifa",
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundText": "Siz izlagan sahifa mavjud emas yoki koʻchirilgan.",
+    "backHome": "Bosh sahifaga qaytish",
+    "breadcrumb": "Sahifa yoʻli"
+  },
+  "hero": {
+    "eyebrow": "Birja va auksion xizmatlari · Buxoro",
+    "title": "Birjadagi ishingizni ishonchli qoʻllarga topshiring",
+    "subtitle": "UZEX Buxoro — birja xizmatlari boʻyicha xususiy firma. Tovaringizni UZEX birjasida sotamiz, kerakli tovarni olib beramiz, auksion va avtoraqam masalalarida yoningizdamiz.",
+    "ctaPrimary": "Ariza qoldirish",
+    "ctaSecondary": "Xizmatlarimiz",
+    "scroll": "Pastga suring"
+  },
+  "stats": {
+    "clients": { "value": "1000+", "label": "mamnun mijoz" },
+    "uzex": { "value": "1994", "label": "UZEX birjasi faoliyat yuritadi" },
+    "services": { "value": "5", "label": "xizmat yoʻnalishi" },
+    "office": { "value": "Buxoro", "label": "shahrida ofisimiz" }
+  },
+  "about": {
+    "eyebrow": "Biz haqimizda",
+    "title": "Birja xizmatlari boʻyicha xususiy firma",
+    "text1": "Asosiy yoʻnalishimiz — UZEX tovar-xomashyo birjasi. Birjadagi barcha xizmatlarni bajarib berishga tayyormiz: tovaringizni savdoga chiqaramiz yoki kerakli tovarni siz uchun olib beramiz.",
+    "text2": "Shuningdek, avtoraqam olib berish hamda davlat va boshqa auksionlarda qatnashish xizmatlarini koʻrsatamiz. Mingdan ortiq mijozning ishini tez va ishonchli yakunlaganmiz.",
+    "link": "Batafsil"
+  },
+  "services": {
+    "eyebrow": "Xizmatlarimiz",
+    "title": "5 yoʻnalish — bitta ishonchli hamkor",
+    "more": "Batafsil",
+    "stepsTitle": "Ish jarayoni",
+    "factsTitle": "Foydali maʼlumot",
+    "related": "Boshqa xizmatlar",
+    "requestThis": "Ushbu xizmatga ariza",
+    "items": {
+      "sell": {
+        "label": "Birjaga tovar qoʻyish",
+        "title": "Tovaringizni birjaga qoʻyamiz",
+        "short": "Tovaringizni UZEX tovar-xomashyo birjasida savdoga chiqarib beramiz.",
+        "intro": "Tovaringiz boʻlsa, uni UZEX tovar-xomashyo birjasida savdoga chiqarib beramiz. Birja 1994-yildan buyon faoliyat yuritadi.",
+        "factsTitle": "Birja savdolaridagi tovarlardan namunalar",
+        "facts": [
+          { "name": "Metallar" },
+          { "name": "Neft mahsulotlari" },
+          { "name": "Paxta tolasi" },
+          { "name": "Mineral oʻgʻitlar" },
+          { "name": "Shakar" },
+          { "name": "Un" },
+          { "name": "Gʻalla" }
+        ],
+        "steps": [
+          "Bizga murojaat qilasiz",
+          "Tovar va hujjatlarni tayyorlaymiz",
+          "Tovaringizni birjada savdoga qoʻyamiz",
+          "Bitim yakunigacha kuzatib boramiz"
+        ]
+      },
+      "buy": {
+        "label": "Birjadan tovar olish",
+        "title": "Birjadagi tovarni olib beramiz",
+        "short": "Birjada koʻrgan tovaringizni siz uchun xarid qilamiz.",
+        "intro": "Birjada koʻrgan tovaringizni ayting — biz uni siz uchun olib beramiz. Birjaga qoʻyilgan barcha tovarlarni olib bera olamiz.",
+        "factsTitle": "Birja platformalari",
+        "facts": [
+          { "name": "spot.uzex.uz", "text": "birja savdolari elektron tizimi" },
+          { "name": "yarmarka.uzex.uz", "text": "B2B savdo (yarmarka) maydonchasi" }
+        ],
+        "steps": [
+          "Kerakli tovarni tanlaysiz",
+          "Buyurtmani rasmiylashtiramiz",
+          "Savdoda siz uchun qatnashamiz",
+          "Tovarni olguningizcha kuzatamiz"
+        ]
+      },
+      "plate": {
+        "label": "Avtoraqam",
+        "title": "Tanlagan avtoraqamingizni olib beramiz",
+        "short": "Chiroyli raqamni tanlash, ariza va toʻlovni rasmiylashtirishda yordam beramiz.",
+        "intro": "Chiroyli avtoraqamlar endi yagona onlayn baza orqali beriladi. Raqamlarni «Uzavtomotobelgi» davlat korxonasi sotadi. Biz siz uchun hammasini bajaramiz.",
+        "factsTitle": "Boʻsh raqamlarni qayerda koʻrish mumkin",
+        "facts": [
+          { "name": "AvtoRaqam ilovasi" },
+          { "name": "YHXX sayti va ilovasi" },
+          { "name": "my.gov.uz" }
+        ],
+        "example": "Namuna: 80 A 777 AA (80 — Buxoro viloyati kodi)",
+        "steps": [
+          "Raqamni birga tanlaymiz",
+          "Ariza va toʻlovni rasmiylashtiramiz",
+          "Raqamni olishingizgacha yordam beramiz"
+        ]
+      },
+      "auction": {
+        "label": "Auksionda qatnashish",
+        "title": "Auksionda sizning nomingizdan qatnashamiz",
+        "short": "Kerakli lotni yutib olish uchun savdoni siz uchun olib boramiz.",
+        "intro": "Auksionga qoʻyilgan kerakli narsani yutib berish uchun siz uchun savdoga chiqamiz va jarayonni boshidan oxirigacha olib boramiz.",
+        "factsTitle": "Afzalliklar",
+        "facts": [
+          { "name": "Vaqtingiz tejaladi" },
+          { "name": "Xatosiz ariza" },
+          { "name": "Tajribali savdo" }
+        ],
+        "steps": [
+          "Kerakli lotni tanlaysiz",
+          "Roʻyxatdan oʻtish va arizani tayyorlaymiz",
+          "Savdoda siz uchun qatnashamiz",
+          "Natija va hujjatlarni topshiramiz"
+        ]
+      },
+      "state": {
+        "label": "Davlat auksionlari",
+        "title": "Davlat auksionlarida qatnashib beramiz",
+        "short": "Yer uchastkalari, davlat aktivlari va boshqa lotlar boʻyicha auksionlar.",
+        "intro": "Yer uchastkalari, davlat aktivlari va boshqa turdagi har qanday auksionda sizning nomingizdan qatnashamiz.",
+        "factsTitle": "Platformalar",
+        "facts": [
+          { "name": "e-auksion.uz", "text": "yer, koʻchmas mulk va davlat aktivlari savdosi" },
+          { "name": "etender.uzex.uz", "text": "elektron tanlov va tender savdolari" },
+          { "name": "xarid.uzex.uz", "text": "davlat xaridlari elektron tizimi" }
+        ],
+        "stats": "2024-yilda E-auksion orqali 233 000+ lot sotilgan va 408 000+ ishtirokchi qatnashgan (manba: E-auksion maʼlumotlari)",
+        "steps": [
+          "Kerakli lotni tanlaysiz",
+          "Hujjatlar va arizani tayyorlaymiz",
+          "Auksionda qatnashamiz",
+          "Natija va hujjatlarni topshiramiz"
+        ]
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Qanday ishlaymiz",
+    "title": "Murojaatdan natijagacha — 4 qadam",
+    "steps": [
+      {
+        "title": "Murojaat qilasiz",
+        "text": "Saytda ariza qoldirasiz, Instagramga yozasiz yoki ofisga kelasiz."
+      },
+      {
+        "title": "Hujjatlarni tayyorlaymiz",
+        "text": "Barcha rasmiylashtirishni oʻzimiz bajaramiz."
+      },
+      {
+        "title": "Savdoda qatnashamiz",
+        "text": "Birja yoki auksionda siz uchun ishlaymiz."
+      },
+      {
+        "title": "Natijani topshiramiz",
+        "text": "Ishingiz yakunlanguncha kuzatib boramiz."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Nega aynan biz",
+    "title": "Mijozlar bizni tanlashining sababi",
+    "items": [
+      { "title": "Ishingiz albatta bitadi", "text": "Jarayonni boshidan oxirigacha olib boramiz." },
+      { "title": "Xizmat haqi kamroq", "text": "Boshqalarga nisbatan arzonroq narx." },
+      { "title": "Tez va ishonchli", "text": "Vaqtingizni tejaymiz." }
+    ]
+  },
+  "office": {
+    "eyebrow": "Ofisimiz",
+    "title": "Buxoro shahridagi zamonaviy ofisimizga marhamat",
+    "text": "Ofisimizga kelib, ishingizni qulay sharoitda tushuntiring yoki ish jarayonini joyida kuzatib boring. Choy ustida suhbatlashamiz.",
+    "caption1": "Rahbariyat ish stoli",
+    "caption2": "Mehmonlar uchun hudud va ish oʻrinlari",
+    "caption3": "Mutaxassislarimiz ish oʻrinlari"
+  },
+  "platforms": {
+    "title": "Biz ishlaydigan platformalar",
+    "items": [
+      "UZEX birjasi",
+      "spot.uzex.uz",
+      "yarmarka.uzex.uz",
+      "E-auksion",
+      "etender.uzex.uz",
+      "xarid.uzex.uz",
+      "AvtoRaqam"
+    ],
+    "note": "Platformalar nomi maʼlumot uchun keltirilgan. UZEX Buxoro ularning rasmiy vakili emas."
+  },
+  "faq": {
+    "eyebrow": "Savollar",
+    "title": "Koʻp beriladigan savollar",
+    "items": [
+      {
+        "q": "Siz rasmiy UZEX birjasimisiz?",
+        "a": "Yoʻq. UZEX Buxoro — birja xizmatlari boʻyicha xususiy firma. Biz mijozlarimiz nomidan UZEX birjasi va auksion platformalarida ishlaymiz."
+      },
+      {
+        "q": "Birjada qanday tovarlar sotiladi?",
+        "a": "Masalan: metallar, neft mahsulotlari, paxta tolasi, mineral oʻgʻitlar, shakar, un va gʻalla. Tovaringiz mos kelishini bilish uchun bizga yozing."
+      },
+      {
+        "q": "Avtoraqam hali ham auksionda sotiladimi?",
+        "a": "Yoʻq. Chiroyli raqamlar endi «Uzavtomotobelgi»ning yagona onlayn bazasi orqali beriladi. Biz tanlash va rasmiylashtirishda yordam beramiz."
+      },
+      {
+        "q": "Xizmat haqi qancha?",
+        "a": "Narx xizmat turiga bogʻliq. Xizmat haqimiz boshqalarga nisbatan kamroq — aniq narxni bilish uchun ariza qoldiring."
+      },
+      {
+        "q": "Ofisga kelishim shartmi?",
+        "a": "Shart emas: saytda ariza qoldirishingiz yoki Instagramda yozishingiz mumkin. Istasangiz, Buxorodagi ofisimizga kelib, jarayonni joyida kuzatishingiz mumkin."
+      },
+      {
+        "q": "Ariza qoldirgandan keyin nima boʻladi?",
+        "a": "Arizangiz darhol mutaxassisimizga yetib boradi va u siz bilan bogʻlanib, keyingi qadamlarni tushuntiradi."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ishingizni bugun boshlaymiz",
+    "text": "Ariza qoldiring — mutaxassisimiz siz bilan bogʻlanadi.",
+    "button": "Ariza qoldirish"
+  },
+  "form": {
+    "title": "Xizmatga ariza qoldiring",
+    "subtitle": "Maʼlumotlaringizni qoldiring — mutaxassisimiz siz bilan bogʻlanadi.",
+    "name": "Ismingiz",
+    "phone": "Telefon raqamingiz",
+    "service": "Xizmat turi",
+    "servicePlaceholder": "Tanlang",
+    "serviceOther": "Boshqa / maslahat kerak",
+    "contactMethod": "Qanday bogʻlanaylik?",
+    "contactMethodCall": "Qoʻngʻiroq",
+    "contactMethodTelegram": "Telegram",
+    "message": "Qisqacha izoh (ixtiyoriy)",
+    "consent": "Maʼlumotlarimni ariza boʻyicha bogʻlanish uchun ishlatishga roziman",
+    "submit": "Arizani yuborish",
+    "sending": "Yuborilmoqda…",
+    "successTitle": "Arizangiz qabul qilindi!",
+    "successText": "Rahmat! Mutaxassisimiz tez orada siz bilan bogʻlanadi.",
+    "again": "Yana ariza yuborish",
+    "error": "Xatolik yuz berdi. Iltimos, qayta urinib koʻring yoki bizga qoʻngʻiroq qiling.",
+    "errorRate": "Juda koʻp urinish. Iltimos, 10 daqiqadan soʻng qayta urinib koʻring yoki bizga qoʻngʻiroq qiling.",
+    "retry": "Qayta urinish",
+    "honeypot": "Bu maydonni toʻldirmang",
+    "err": {
+      "name": "Ismingizni kiriting (kamida 2 ta harf)",
+      "phone": "Toʻgʻri telefon raqam kiriting: +998 XX XXX XX XX",
+      "service": "Xizmat turini tanlang",
+      "consent": "Davom etish uchun rozilik bering",
+      "message": "Izoh 500 belgidan oshmasligi kerak"
+    }
+  },
+  "contact": {
+    "eyebrow": "Aloqa",
+    "title": "Biz bilan bogʻlaning",
+    "city": "Buxoro shahri",
+    "addressLabel": "Manzil",
+    "phoneLabel": "Telefon",
+    "hoursLabel": "Ish vaqti",
+    "instagramLabel": "Instagram",
+    "telegramLabel": "Telegram",
+    "instagram": "UZEX Buxoro",
+    "map": "Xaritada ochish",
+    "mapTitle": "UZEX Buxoro ofisi xaritada"
+  },
+  "footer": {
+    "tagline": "Birja va auksion xizmatlari · Buxoro",
+    "disclaimer": "UZEX Buxoro — birja xizmatlari boʻyicha xususiy firma. Oʻzbekiston Respublika tovar-xomashyo birjasining rasmiy sayti emas.",
+    "rights": "© {year} UZEX Buxoro. Barcha huquqlar himoyalangan.",
+    "navTitle": "Sahifalar",
+    "servicesTitle": "Xizmatlar",
+    "contactTitle": "Aloqa"
+  }
+}

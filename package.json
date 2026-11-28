@@ -1,0 +1,53 @@
+{
+  "name": "uzex-buxoro-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "check:todos": "tsx scripts/check-todos.ts",
+    "check:messages": "tsx scripts/check-messages.ts",
+    "prebuild": "tsx scripts/check-todos.ts && tsx scripts/check-messages.ts",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "lenis": "^1",
+    "lucide-react": "^1.83.0",
+    "motion": "^12",
+    "next": "^15",
+    "next-intl": "^4",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-hook-form": "^7",
+    "server-only": "^0.0.1",
+    "zod": "^3.25"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "^15",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.15.9"
+}
