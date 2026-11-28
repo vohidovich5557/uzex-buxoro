@@ -63,9 +63,13 @@ These values were not in the source documents and are **not invented**. Fill the
 - `NEXT_PUBLIC_SITE_URL` (the real domain)
 
 While a value is missing, development shows an amber **TODO** badge in its place and production
-builds hide that row. `scripts/check-todos.ts` runs before every build. It only warns on local
-and preview builds, but **fails Vercel production deploys** until everything is filled in.
-To check locally: `CHECK_TODOS=strict pnpm check:todos`.
+builds simply hide that row (the address shows the city only). `scripts/check-todos.ts` runs before
+every build and lists what is still missing. It only **warns** by default, so the site can go live
+before the data arrives. To make deploys fail until everything is filled in, add the Vercel
+environment variable `CHECK_TODOS=strict` (locally: `CHECK_TODOS=strict pnpm check:todos`).
+
+If `NEXT_PUBLIC_SITE_URL` is not set, the site uses its Vercel production URL for canonical links,
+the sitemap and OG images. Set it once the real domain is connected.
 
 ## Content
 
@@ -105,7 +109,7 @@ To build next to a running `pnpm dev` without the two clashing, use a separate o
 
 1. Import the GitHub repository in Vercel (framework: Next.js, install `pnpm install`, build `pnpm build`).
 2. Add the environment variables above for **Production** and **Preview**.
-3. Fill every `TODO(company)` value (otherwise the production deploy fails on purpose).
+3. Fill every `TODO(company)` value (missing ones are hidden on the live site until then).
 4. Domains → add the domain, redirect `www` → apex. HTTPS is automatic.
 5. Deploy, send one real test request, and confirm it arrives in the Telegram group.
 6. Submit `https://<domain>/sitemap.xml` to Google Search Console and Yandex Webmaster.
