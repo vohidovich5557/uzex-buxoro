@@ -156,12 +156,16 @@
     font-size: 1.25rem;
   }
 }
+/* Sized by its own column (the stat item is an inline-size container), so "1000+" or
+   "Buxoro" can never spill into the neighbouring column at any screen width. */
 @utility text-stat {
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
-  font-size: clamp(3rem, 6vw, 6rem);
+  font-size: clamp(1.75rem, 22cqi, 5.5rem);
   line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 @utility nums {
   font-family: var(--font-sans);

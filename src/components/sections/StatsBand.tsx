@@ -13,12 +13,12 @@ export async function StatsBand({ locale }: { locale: Locale }) {
   return (
     <section id="stats" className="border-ivory/10 bg-navy-900/60 relative border-y py-16 lg:py-24">
       <Container>
-        <Stagger as="dl" className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+        <Stagger as="dl" className="grid grid-cols-2 gap-x-8 gap-y-12 sm:gap-x-10 lg:grid-cols-4 lg:gap-x-12">
           {keys.map((k) => {
             const raw = t(`${k}.value`);
             const match = /^(\d+)(\+?)$/.exec(raw);
             return (
-              <StaggerItem key={k} className="stat-item flex flex-col-reverse justify-end gap-3">
+              <StaggerItem key={k} className="stat-item @container flex min-w-0 flex-col-reverse justify-end gap-3">
                 <dt className="text-ivory/90 text-sm leading-snug lg:text-base">
                   {t(`${k}.label`)}
                 </dt>
@@ -32,7 +32,7 @@ export async function StatsBand({ locale }: { locale: Locale }) {
                         className="text-stat block text-green-300"
                       />
                     ) : (
-                      <span className="nums block text-[clamp(2rem,4.5vw,4.5rem)] leading-none font-bold text-green-300">
+                      <span className="text-stat block text-green-300">
                         {raw}
                       </span>
                     )}

@@ -2,10 +2,78 @@
 
 import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLenis } from '@/components/providers/SmoothScroll';
 import { ease } from '@/lib/motion';
 
 let isFirstRender = true;
+
+/** Header height: in-page targets land just below the fixed header. */
+const HEADER_OFFSET = 80;
+
+/**
+ * Every link to another page opens it at the top (or at its #section). Next.js alone only
+ * scrolls when the new page is off-screen, and Lenis keeps its own scroll position, so both
+ * are reset here. Back/forward keeps the browser's own scroll restoration.
+ */
+function useScrollToTopOnNavigate(pathname: string) {
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
+  const popped = useRef(false);
+  const first = useRef(true);
+
+  useEffect(() => {
+    const onPop = () => (popped.current = true);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (popped.current) {
+      popped.current = false;
+      return;
+    }
+    const l = lenisRef.current;
+    // Lenis still holds the previous page's height; re-measure before scrolling.
+    l?.resize();
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const target = hash ? document.getElementById(hash) : null;
+    if (target) {
+      // Sections above the target (pinned steps, galleries, images) can still grow for a
+      // moment after the page mounts, so keep the target in place until the layout settles.
+      // Any wheel/touch/key input from the visitor stops this immediately.
+      const align = () => {
+        l?.resize();
+        const delta = target.getBoundingClientRect().top - HEADER_OFFSET;
+        if (Math.abs(delta) < 2) return;
+        const y = window.scrollY + delta;
+        if (l) l.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo({ top: y, behavior: 'instant' });
+      };
+      let raf = requestAnimationFrame(function loop() {
+        align();
+        raf = requestAnimationFrame(loop);
+      });
+      const stop = () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+        for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'])
+          window.removeEventListener(ev, stop);
+      };
+      const timer = window.setTimeout(stop, 1200);
+      for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'])
+        window.addEventListener(ev, stop, { passive: true });
+      return stop;
+    }
+    if (l) l.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+}
 
 /**
  * Wraps all pages (layout). On an internal link click to another page:
@@ -19,6 +87,7 @@ export function TransitionShell({ children }: { children: React.ReactNode }) {
   const [leaving, setLeaving] = useState(false);
   const [sweepKey, setSweepKey] = useState(0);
   const pending = useRef<string | null>(null);
+  useScrollToTopOnNavigate(pathname);
 
   useEffect(() => {
     setLeaving(false);
