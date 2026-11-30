@@ -549,13 +549,28 @@
   .field-input:focus + .field-label {
     color: var(--color-teal-300);
   }
-  select.field-input {
-    padding-right: 44px;
+  /* Custom service picker (ServiceSelect.tsx) */
+  .service-select {
     cursor: pointer;
   }
-  select.field-input option {
-    background: var(--color-navy-800);
-    color: var(--color-ivory);
+  .service-select.is-open {
+    border-color: var(--color-teal-300);
+    box-shadow: 0 0 0 3px rgba(59, 184, 189, 0.25);
+  }
+  .service-select:focus-visible + .field-label,
+  .service-select.is-open + .field-label {
+    color: var(--color-teal-300);
+  }
+  .service-select-panel {
+    border-radius: 14px;
+    border: 1px solid rgba(59, 184, 189, 0.22);
+    background: rgba(20, 33, 63, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      0 24px 48px -12px rgba(4, 9, 24, 0.7),
+      0 0 0 1px rgba(244, 238, 223, 0.04) inset;
+    scrollbar-width: thin;
   }
 
   /* ───────────────────────── Keyframes ───────────────────────── */

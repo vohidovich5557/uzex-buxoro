@@ -43,8 +43,11 @@ async function fillAndSubmit(page: Page, name: string) {
   await form.getByLabel(/Ismingiz|Ваше имя/).fill(name);
   await form.getByLabel(/Telefon raqamingiz|Номер телефона/).click();
   await page.keyboard.type('901234567');
-  const select = form.locator('select');
-  if ((await select.inputValue()) === '') await select.selectOption('sell');
+  const select = form.getByRole('combobox');
+  if ((await select.textContent())?.match(/Tanlang|Выберите/)) {
+    await select.click();
+    await page.getByRole('option').first().click();
+  }
   await form.locator('input[type=checkbox]').check({ force: true });
   await page.waitForTimeout(3200); // time-trap: humans take > 3 s
   await form.getByRole('button', { name: /Arizani yuborish|Отправить заявку/ }).click();
@@ -74,7 +77,7 @@ test('lead form submits (ru)', async ({ page }) => {
 
 test('service page preselects its service', async ({ page }) => {
   await page.goto('/uz/xizmatlar/avtoraqam#request');
-  await expect(page.locator('#request form select')).toHaveValue('plate');
+  await expect(page.locator('#request form').getByRole('combobox')).toContainText(/Avtoraqam|Автономера/);
 });
 
 test('locale switch keeps the equivalent page', async ({ page, isMobile }) => {

@@ -7,7 +7,7 @@ import { useT } from '@/components/providers/Strings';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import type { z } from 'zod';
-import { ArrowRight, Check, ChevronRight, Loader2, Phone, Send } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Phone, Send } from 'lucide-react';
 import { SvgIcon } from '@/components/ui/SvgIcon';
 import { TodoValue } from '@/components/ui/TodoValue';
 import { LEAD_PRESET_EVENT } from '@/components/providers/SmoothScroll';
@@ -15,6 +15,7 @@ import { errorKeyFor, leadFormSchema, serviceIds, type LeadServiceId } from '@/l
 import { cn } from '@/lib/cn';
 import { PhoneInput } from './PhoneInput';
 import { FormSuccess } from './FormSuccess';
+import { ServiceSelect } from './ServiceSelect';
 
 type FormIn = z.input<typeof leadFormSchema>;
 type FormOut = z.output<typeof leadFormSchema>;
@@ -194,29 +195,23 @@ export function LeadForm({
               {/* Service */}
               <div>
                 <div className="field">
-                  <select
-                    id={id('service')}
-                    className="field-input"
-                    aria-invalid={Boolean(errors.service)}
-                    aria-describedby={id('service-err')}
-                    {...register('service')}
-                  >
-                    <option value="" disabled>
-                      {t('servicePlaceholder')}
-                    </option>
-                    {services.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.label}
-                      </option>
-                    ))}
-                  </select>
-                  <label htmlFor={id('service')} className="field-label field-label-fixed">
-                    {t('service')}
-                  </label>
-                  <SvgIcon
-                    icon={ChevronRight}
-                    size={18}
-                    className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 rotate-90 text-slate-300"
+                  <Controller
+                    control={control}
+                    name="service"
+                    render={({ field }) => (
+                      <ServiceSelect
+                        ref={field.ref}
+                        id={id('service')}
+                        label={t('service')}
+                        placeholder={t('servicePlaceholder')}
+                        options={services}
+                        value={field.value ?? ''}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        invalid={Boolean(errors.service)}
+                        describedBy={id('service-err')}
+                      />
+                    )}
                   />
                 </div>
                 <FieldError id={id('service-err')} message={err('service')} />
