@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
 
   if (!(await rateLimit(clientIp(req)))) return json(429, { ok: false, error: 'rate_limited' });
 
-  const result = await sendLeadToTelegram(parsed.data);
+  const result = await sendLeadToTelegram(parsed.data, requestId);
   if (!result.ok) {
     // No PII in logs — only the request id and the error code.
     console.error(`[lead ${requestId}] delivery failed: ${result.error}`);

@@ -63,19 +63,20 @@ describe('telegram message', () => {
 
   it('formats the staff message in Uzbek', () => {
     const lead = leadSchema.parse({ ...valid, locale: 'ru', message: 'Нужен номер <80 A 777 AA>' });
-    const text = formatLeadMessage(lead, new Date('2026-11-28T07:05:00Z'));
-    expect(text).toContain('🆕 <b>Yangi ariza — UZEX Buxoro sayti</b>');
-    expect(text).toContain('📞 <b>Telefon:</b> +998 90 123 45 67');
-    expect(text).toContain('🛠 <b>Xizmat:</b> Avtoraqam');
-    expect(text).toContain('💬 <b>Bogʻlanish:</b> Telegram');
-    expect(text).toContain('&lt;80 A 777 AA&gt;');
-    expect(text).toContain('🌐 Til: RU · Sahifa: /uz');
-    expect(text).toContain('🕒 28.11.2026 12:05'); // Asia/Tashkent = UTC+5
+    const text = formatLeadMessage(lead, { now: new Date('2026-11-28T07:05:00Z'), ref: 'a1b2c3d4' });
+    expect(text).toContain('🔔 <b>YANGI ARIZA</b>  ·  <code>#A1B2C3D4</code>');
+    expect(text).toContain('<blockquote><b>Gʻulom Oʻktamov</b>\n📱 +998 90 123 45 67</blockquote>');
+    expect(text).toContain('<blockquote>Avtoraqam</blockquote>');
+    expect(text).toContain('✈️ Telegram orqali yozish');
+    expect(text).toContain('<blockquote expandable>Нужен номер &lt;80 A 777 AA&gt;</blockquote>');
+    expect(text).toContain('🌐 <b>Til:</b> 🇷🇺 Ruscha');
+    expect(text).toContain('🕒 <b>Vaqt:</b> 28.11.2026 · 12:05'); // Asia/Tashkent = UTC+5
+    expect(text).toContain('#ariza #avtoraqam');
   });
 
-  it('shows a dash for an empty comment', () => {
+  it('marks an empty comment', () => {
     const text = formatLeadMessage(leadSchema.parse(valid));
-    expect(text).toContain('📝 <b>Izoh:</b> —');
+    expect(text).toContain('<i>Izoh qoldirilmagan</i>');
   });
 });
 
